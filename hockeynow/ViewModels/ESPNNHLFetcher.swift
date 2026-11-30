@@ -300,7 +300,10 @@ class ESPNNHLFetcher: ObservableObject {
                 trackedPeriods[game.id] = currentPeriod
             }
         }
+        extraAlerts.process(games, strengths: gameStrengths)
     }
+
+    private let extraAlerts = ExtraAlertTracker()
 
     private func selectedWindowIncludesToday() -> Bool {
         let calendar = Calendar.current
@@ -312,7 +315,7 @@ class ESPNNHLFetcher: ObservableObject {
     private func monitorTodayForAlerts() async {
         let formatter = DateFormatter(); formatter.dateFormat = "yyyyMMdd"
         guard let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=\(formatter.string(from: Date()))"),
-              let (data, _) = try? await URLSession.shared.data(from: url),
+              let (data, _) = try? await HockeyNowHTTP.data(from: url),
               let decoded = try? JSONDecoder().decode(ESPNResponse.self, from: data) else { return }
         let games = decoded.events ?? []
         todayMonitorHasLive = games.contains { $0.abstractState == "Live" }
@@ -353,7 +356,7 @@ class ESPNNHLFetcher: ObservableObject {
         if let next = eastern.date(byAdding: .day, value: 1, to: start) { days.append(next) }
         for day in days {
             guard let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=\(formatter.string(from: day))"),
-                  let (data, _) = try? await URLSession.shared.data(from: url),
+                  let (data, _) = try? await HockeyNowHTTP.data(from: url),
                   let decoded = try? JSONDecoder().decode(ESPNResponse.self, from: data),
                   let fresh = decoded.events?.first(where: { $0.id == notched.id }) else { continue }
             notchedGameInstance = fresh
@@ -377,7 +380,7 @@ class ESPNNHLFetcher: ObservableObject {
         pregameFetchedAt[gameID] = Date()
         guard let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=\(gameID)") else { return }
         do {
-            let (data, _) = try await URLSession.shared.data(from: url)
+            let (data, _) = try await HockeyNowHTTP.data(from: url)
             let decoded = try JSONDecoder().decode(ESPNGameSummary.self, from: data)
             if let projected = decoded.predictor?.homeFraction { pregameHomeWin[gameID] = projected }
         } catch { pregameFetchedAt[gameID] = nil }
@@ -511,6 +514,7 @@ class ESPNNHLFetcher: ObservableObject {
         guard let away = game.awayTeam, let home = game.homeTeam else { return }
         let awayAbbr = away.team.threeLetterAbbreviation, homeAbbr = home.team.threeLetterAbbreviation
         let scorerAbbr = scoringTeam == away.team.safeDisplayName ? awayAbbr : homeAbbr
+        GoalClipWatcher.shared.watch(game: game)
         let line = "\(scoreLine(game)) (Period \(game.status.period ?? 1) @ \(clock))"
         announceToNotch(game, kind: .goal, title: "GOAL \(scorerAbbr)", detail: line, team: scorerAbbr)
         guard UserDefaults.standard.bool(forKey: "notifications_enabled_toggle") else { return }
@@ -537,7 +541,7 @@ class ESPNNHLFetcher: ObservableObject {
 
         let todaysGames: [ESPNEvent]
         do {
-            let (data, _) = try await URLSession.shared.data(from: url)
+            let (data, _) = try await HockeyNowHTTP.data(from: url)
             let decoded = try JSONDecoder().decode(ESPNResponse.self, from: data)
             todaysGames = decoded.events ?? []
         } catch { return }
@@ -680,7 +684,7 @@ class ESPNNHLFetcher: ObservableObject {
             }
             guard let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=\(monthParameter)&limit=1000") else { continue }
             do {
-                let (data, response) = try await URLSession.shared.data(from: url)
+                let (data, response) = try await HockeyNowHTTP.data(from: url)
                 guard let httpResponse = response as? HTTPURLResponse, (200..<300).contains(httpResponse.statusCode) else { continue }
                 let decoded = try JSONDecoder().decode(ESPNResponse.self, from: data)
                 receivedValidResponse = true
@@ -863,7 +867,7 @@ class ESPNNHLFetcher: ObservableObject {
         if targetGame.abstractState == "Preview" {
             currentStatusString = "\(away.team.threeLetterAbbreviation) @ \(home.team.threeLetterAbbreviation)"
         } else {
-            currentStatusString = "\(away.team.threeLetterAbbreviation) \(away.score) - \(home.score) \(home.team.threeLetterAbbreviation)"
+            currentStatusString = MenuBarTickerFormat.line(for: targetGame)
         }
     }
 
@@ -875,8 +879,8 @@ class ESPNNHLFetcher: ObservableObject {
         }
 
         if let live = rawFetchedGames.first(where: { favouriteIn($0) != nil && $0.abstractState == "Live" }),
-           let away = live.awayTeam, let home = live.homeTeam {
-            return "\(away.team.threeLetterAbbreviation) \(away.score) - \(home.score) \(home.team.threeLetterAbbreviation)"
+           live.awayTeam != nil, live.homeTeam != nil {
+            return MenuBarTickerFormat.line(for: live)
         }
 
         let cutoff = Date().addingTimeInterval(-30 * 60)
@@ -1030,7 +1034,7 @@ class ESPNNHLFetcher: ObservableObject {
     private final class ResumeOnce { var done = false }
     private nonisolated static func downloadScoreboard(dateString: String) async -> Data? {
         guard let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=\(dateString)"),
-              let (data, response) = try? await URLSession.shared.data(from: url),
+              let (data, response) = try? await HockeyNowHTTP.data(from: url),
               let httpResponse = response as? HTTPURLResponse, (200..<300).contains(httpResponse.statusCode) else { return nil }
         return data
     }
@@ -1071,7 +1075,7 @@ class ESPNNHLFetcher: ObservableObject {
         guard let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=\(gameID)") else { return }
         if !silent { loadingSummaries[gameID] = true }
         defer { if !silent { loadingSummaries[gameID] = false } }
-        guard let (data, _) = try? await URLSession.shared.data(from: url) else { return }
+        guard let (data, _) = try? await HockeyNowHTTP.data(from: url) else { return }
         await Task.yield()
         guard let decoded = try? JSONDecoder().decode(ESPNGameSummary.self, from: data) else { return }
         let baselinePlays = decoded.scoringPlays ?? decoded.plays ?? []

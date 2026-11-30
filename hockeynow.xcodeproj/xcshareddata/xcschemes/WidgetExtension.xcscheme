@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "2700"
+   LastUpgradeVersion = "2710"
    wasCreatedForAppExtension = "YES"
    version = "2.0">
    <BuildAction
@@ -16,8 +16,22 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "E21B4D0A30341BF500FCC6DC"
-               BuildableName = "HockeyNowWidgetExtension.appex"
+               BlueprintIdentifier = "E281DDAB30B7CB7A00C46862"
+               BuildableName = "WidgetExtension.appex"
+               ReferencedContainer = "container:hockeynow.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "E2613E582FC949D800F9D1FA"
+               BuildableName = "hockeynow.app"
+               BlueprintName = "hockeynow"
                ReferencedContainer = "container:hockeynow.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -43,15 +57,26 @@
       allowLocationSimulation = "YES"
       launchAutomaticallySubstyle = "2"
       queueDebuggingEnabled = "No">
-      <BuildableProductRunnable
-         runnableDebuggingMode = "0">
+      <RemoteRunnable
+         runnableDebuggingMode = "1"
+         BundleIdentifier = "com.apple.widgetkit.simulator"
+         RemotePath = "/System/Library/CoreServices/WidgetKit Simulator.app/Contents/MacOS/WidgetKit Simulator">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E21B4D0A30341BF500FCC6DC"
-            BuildableName = "HockeyNowWidgetExtension.appex"
+            BlueprintIdentifier = "E281DDAB30B7CB7A00C46862"
+            BuildableName = "WidgetExtension.appex"
             ReferencedContainer = "container:hockeynow.xcodeproj">
          </BuildableReference>
-      </BuildableProductRunnable>
+      </RemoteRunnable>
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
+            BlueprintIdentifier = "E2613E582FC949D800F9D1FA"
+            BuildableName = "hockeynow.app"
+            BlueprintName = "hockeynow"
+            ReferencedContainer = "container:hockeynow.xcodeproj">
+         </BuildableReference>
+      </MacroExpansion>
       <EnvironmentVariables>
          <EnvironmentVariable
             key = "_XCWidgetKind"
@@ -75,24 +100,19 @@
       shouldUseLaunchSchemeArgsEnv = "YES"
       savedToolIdentifier = ""
       useCustomWorkingDirectory = "NO"
-      debugDocumentVersioning = "YES">
+      debugDocumentVersioning = "YES"
+      askForAppToLaunch = "Yes"
+      launchAutomaticallySubstyle = "2">
       <BuildableProductRunnable
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E21B4D0A30341BF500FCC6DC"
-            BuildableName = "HockeyNowWidgetExtension.appex"
+            BlueprintIdentifier = "E2613E582FC949D800F9D1FA"
+            BuildableName = "hockeynow.app"
+            BlueprintName = "hockeynow"
             ReferencedContainer = "container:hockeynow.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
-      <MacroExpansion>
-         <BuildableReference
-            BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E21B4D0A30341BF500FCC6DC"
-            BuildableName = "HockeyNowWidgetExtension.appex"
-            ReferencedContainer = "container:hockeynow.xcodeproj">
-         </BuildableReference>
-      </MacroExpansion>
    </ProfileAction>
    <AnalyzeAction
       buildConfiguration = "Debug">

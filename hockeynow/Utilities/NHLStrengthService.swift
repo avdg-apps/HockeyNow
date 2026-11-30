@@ -41,7 +41,7 @@ actor NHLStrengthService {
         }
         guard
               let url = URL(string: "https://api-web.nhle.com/v1/gamecenter/\(nhlID)/play-by-play"),
-              let (data, response) = try? await URLSession.shared.data(from: url),
+              let (data, response) = try? await HockeyNowHTTP.data(from: url),
               (response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? false,
               let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let plays = root["plays"] as? [[String: Any]] else { return lastResult[espnGameID] }
@@ -62,7 +62,7 @@ actor NHLStrengthService {
         starsAttempt[espnGameID] = Date()
         guard let nhlID = await resolveID(espnGameID: espnGameID, awayAbbr: awayAbbr, homeAbbr: homeAbbr, start: start),
               let url = URL(string: "https://api-web.nhle.com/v1/gamecenter/\(nhlID)/landing"),
-              let (data, response) = try? await URLSession.shared.data(from: url),
+              let (data, response) = try? await HockeyNowHTTP.data(from: url),
               (response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? false,
               let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return [] }
         let summary = root["summary"] as? [String: Any]
@@ -100,7 +100,7 @@ actor NHLStrengthService {
         if let cached = shotCache[espnGameID], Date().timeIntervalSince(cached.fetched) < 12 { return cached.data }
         guard let nhlID = await resolveID(espnGameID: espnGameID, awayAbbr: awayAbbr, homeAbbr: homeAbbr, start: start),
               let url = URL(string: "https://api-web.nhle.com/v1/gamecenter/\(nhlID)/play-by-play"),
-              let (data, response) = try? await URLSession.shared.data(from: url),
+              let (data, response) = try? await HockeyNowHTTP.data(from: url),
               (response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? false,
               let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let plays = root["plays"] as? [[String: Any]] else { return shotCache[espnGameID]?.data }
@@ -142,7 +142,7 @@ actor NHLStrengthService {
         if let cached = nextCache[abbr], Date().timeIntervalSince(cached.fetched) < 900,
            cached.info == nil || (cached.info?.start ?? .distantPast) > Date() { return cached.info }
         guard let url = URL(string: "https://api-web.nhle.com/v1/club-schedule-season/\(abbr)/now"),
-              let (data, _) = try? await URLSession.shared.data(from: url),
+              let (data, _) = try? await HockeyNowHTTP.data(from: url),
               let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let games = root["games"] as? [[String: Any]] else { return nextCache[abbr]?.info }
         let plain = ISO8601DateFormatter()
@@ -177,7 +177,7 @@ actor NHLStrengthService {
         if let prev = eastern.date(byAdding: .day, value: -1, to: base) { days.append(prev) }
         for day in days {
             guard let url = URL(string: "https://api-web.nhle.com/v1/score/\(formatter.string(from: day))"),
-                  let (data, _) = try? await URLSession.shared.data(from: url),
+                  let (data, _) = try? await HockeyNowHTTP.data(from: url),
                   let json = try? JSONSerialization.jsonObject(with: data) else { continue }
             if let id = Self.findGame(in: json, away: awayAbbr, home: homeAbbr) {
                 nhlIDs[espnGameID] = id

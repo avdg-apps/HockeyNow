@@ -58,8 +58,20 @@ final class PicksFantasyStore: ObservableObject {
     }
 
     private func save() {
-        if let data = try? JSONEncoder().encode(pinned) { UserDefaults.standard.set(data, forKey: pinnedKey) }
-        if let data = try? JSONEncoder().encode(picks) { UserDefaults.standard.set(data, forKey: picksKey) }
+        let pinnedData = try? JSONEncoder().encode(pinned)
+        let picksData = try? JSONEncoder().encode(picks)
+        if let pinnedData { UserDefaults.standard.set(pinnedData, forKey: pinnedKey) }
+        if let picksData { UserDefaults.standard.set(picksData, forKey: picksKey) }
+        CloudSync.push(picks: picksData, pinned: pinnedData)
+    }
+
+    func pushToCloud() { save() }
+
+    /// Replaces local picks and pins with the iCloud copy (nil = leave that part alone) and stores them locally.
+    func replaceFromCloud(picks newPicks: [String: GamePick]?, pinned newPinned: [PinnedPlayer]?) {
+        if let newPicks { picks = newPicks }
+        if let newPinned { pinned = Array(newPinned.prefix(12)) }
+        save()
     }
 
     static func winner(of game: ESPNEvent) -> String? {
@@ -87,11 +99,13 @@ final class PicksFantasyStore: ObservableObject {
 }
 
 enum FantasyScoring {
-    static let goal = 3.0, assist = 2.0, shot = 0.5
-    static let summary = "Goal 3 · Assist 2 · Shot on goal 0.5"
+    static var goal: Double { FantasyPreset.current.goal }
+    static var assist: Double { FantasyPreset.current.assist }
+    static var shot: Double { FantasyPreset.current.shot }
+    static var summary: String { FantasyPreset.current.summary }
 
     struct Line { var goals = 0; var assists = 0; var shots = 0
-        var points: Double { Double(goals) * FantasyScoring.goal + Double(assists) * FantasyScoring.assist + Double(shots) * FantasyScoring.shot }
+        var points: Double { FantasyPreset.current.points(goals: goals, assists: assists, shots: shots) }
     }
 
     static func line(for playerID: String, in groups: [ESPNGameSummary.ESPNBoxscore.ESPNBoxscorePlayerGroup]) -> Line? {

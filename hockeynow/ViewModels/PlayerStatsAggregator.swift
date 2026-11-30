@@ -164,7 +164,7 @@ extension ESPNNHLFetcher {
         if let saved = FinalGameStore.load(Groups.self, kind: "boxscore", id: gameID), !saved.isEmpty { return saved }
         guard let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=\(gameID)") else { return nil }
         do {
-            let (data, _) = try await URLSession.shared.data(from: url)
+            let (data, _) = try await HockeyNowHTTP.data(from: url)
             let decoded = try JSONDecoder().decode(ESPNGameSummary.self, from: data)
             if let groups = decoded.boxscore?.players, !groups.isEmpty {
                 FinalGameStore.save(groups, kind: "boxscore", id: gameID)

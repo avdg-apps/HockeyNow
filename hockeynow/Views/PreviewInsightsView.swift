@@ -20,8 +20,8 @@ struct PreviewInsightsView: View {
             VStack(alignment: .leading, spacing: 10) {
                 sectionTitle("TEAM FORM")
                 HStack(alignment: .top, spacing: 10) {
-                    formColumn(abbreviation: awayAbbr, logo: away.team.logo, form: awayForm)
-                    formColumn(abbreviation: homeAbbr, logo: home.team.logo, form: homeForm)
+                    formColumn(abbreviation: awayAbbr, logo: away.team.logo, form: awayForm, rest: restText(awayAbbr, preseason: preseason))
+                    formColumn(abbreviation: homeAbbr, logo: home.team.logo, form: homeForm, rest: restText(homeAbbr, preseason: preseason))
                 }
 
                 if awayForm.hasGames || homeForm.hasGames || !fetcher.seasonGames.isEmpty {
@@ -54,7 +54,12 @@ struct PreviewInsightsView: View {
         Text(text).font(.system(size: 10, weight: .black, design: .monospaced)).foregroundColor(.secondary)
     }
 
-    private func formColumn(abbreviation: String, logo: String?, form: TeamFormSnapshot) -> some View {
+    private func restText(_ abbreviation: String, preseason: Bool) -> String? {
+        let pool = fetcher.seasonGames.filter { $0.isPreseasonGame == preseason }
+        return MatchupContext.restText(MatchupContext.restDays(for: abbreviation, before: gameDate, in: pool))
+    }
+
+    private func formColumn(abbreviation: String, logo: String?, form: TeamFormSnapshot, rest: String?) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
                 TeamLogoView(logoURLString: logo, teamAbbreviation: abbreviation, size: 16)
@@ -77,6 +82,11 @@ struct PreviewInsightsView: View {
                 .font(.system(size: 9, weight: .semibold, design: .monospaced)).foregroundColor(.secondary)
             Text("AWAY \(form.away.text)")
                 .font(.system(size: 9, weight: .semibold, design: .monospaced)).foregroundColor(.secondary)
+            if let rest {
+                Text(rest.uppercased())
+                    .font(.system(size: 9, weight: .bold, design: .monospaced))
+                    .foregroundColor(rest == "Back-to-back" ? .orange : .secondary)
+            }
         }
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)

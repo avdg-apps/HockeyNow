@@ -23,7 +23,7 @@ final class InjuryReport: ObservableObject {
         if let lastLoad, Date().timeIntervalSince(lastLoad) < 30 * 60 { return }
         guard let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries") else { return }
         do {
-            let (data, _) = try await URLSession.shared.data(from: url)
+            let (data, _) = try await HockeyNowHTTP.data(from: url)
             let decoded = try JSONDecoder().decode(InjuryResponse.self, from: data)
             var result: [String: [InjuryEntry]] = [:]
             for team in decoded.injuries ?? [] {

@@ -227,6 +227,14 @@ struct SettingsDropdownView: View {
                         .foregroundColor(.secondary)
                 }
 
+                MenuBarTickerSettingsSection()
+
+                ExtraAlertsSettingsSection()
+
+                ScheduleExportRow(fetcher: fetcher)
+
+                CloudSyncSettingsRow()
+
                 AlertProfilesView()
 
                 VStack(alignment: .leading, spacing: 3) {

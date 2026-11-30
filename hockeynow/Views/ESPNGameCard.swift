@@ -193,6 +193,8 @@ struct ESPNGameCard: View {
                     }
                 }.padding(.vertical, 14).padding(.horizontal, 16).background(Color.primary.opacity(isOpen ? 0.06 : 0.02))
             }.buttonStyle(.plain)
+            .accessibilityLabel(accessibilitySummary)
+            .accessibilityHint(isOpen ? "Collapses the game details" : "Shows the game details")
 
             if isOpen {
                 VStack(alignment: .leading, spacing: 14) {
@@ -228,6 +230,8 @@ struct ESPNGameCard: View {
                     if liveGameData.abstractState == "Live" || liveGameData.abstractState == "Final" {
                         GameStatBarsView(game: liveGameData, fetcher: fetcher)
                             .padding(.horizontal, 18)
+
+                        GoalClipsSection(game: liveGameData)
 
                         Color.white.opacity(0.12).frame(height: 1).padding(.horizontal, 18)
                     }
@@ -346,6 +350,17 @@ struct ESPNGameCard: View {
             } else {
                 Task { await fetcher.fetchPregameOdds(for: liveGameData.id) }
             }
+        }
+    }
+
+    private var accessibilitySummary: String {
+        guard let away = liveGameData.awayTeam, let home = liveGameData.homeTeam else { return liveGameData.name }
+        let matchup = "\(away.team.safeDisplayName) at \(home.team.safeDisplayName)"
+        let detail = liveGameData.status.type.detail
+        switch liveGameData.abstractState {
+        case "Live": return "\(matchup). Live. \(away.team.safeDisplayName) \(away.score), \(home.team.safeDisplayName) \(home.score). \(detail)"
+        case "Final": return "\(matchup). Final. \(away.team.safeDisplayName) \(away.score), \(home.team.safeDisplayName) \(home.score)."
+        default: return "\(matchup). \(detail)"
         }
     }
 

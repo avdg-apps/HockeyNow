@@ -45,7 +45,7 @@ final class RookieDirectory: ObservableObject {
     nonisolated private static func fetchRookies(teamID: String) async -> [String]? {
         guard let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/\(teamID)/roster") else { return nil }
         do {
-            let (data, _) = try await URLSession.shared.data(from: url)
+            let (data, _) = try await HockeyNowHTTP.data(from: url)
             let decoded = try JSONDecoder().decode(RosterResponse.self, from: data)
             var rookies: [String] = []
             func visit(_ entries: [RosterEntry]) {

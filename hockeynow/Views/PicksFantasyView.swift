@@ -6,6 +6,7 @@ struct PicksFantasyView: View {
     @ObservedObject private var store = PicksFantasyStore.shared
     @State private var section: Section = .watchParty
     @State private var search = ""
+    @AppStorage(FantasyPreset.storageKey) private var presetID = "standard"
 
     enum Section: String, CaseIterable, Identifiable {
         case watchParty = "Watch party", picks = "Pick'em", fantasy = "Fantasy"
@@ -155,6 +156,26 @@ struct PicksFantasyView: View {
                 }
             }
         }
+        let stats = store.stats(finals: allGames.filter { $0.abstractState == "Final" })
+        if stats.total > 0 {
+            card {
+                heading("STREAKS & ACCURACY")
+                Text("Best W\(stats.bestWinStreak) · worst L\(stats.worstLossStreak)")
+                    .font(.system(size: 10, weight: .semibold, design: .monospaced)).foregroundColor(.secondary)
+                ForEach(stats.byTeam.prefix(5)) { team in
+                    HStack {
+                        Text(team.team).font(.system(size: 11, weight: .black, design: .monospaced))
+                        Spacer()
+                        Text("\(team.correct)/\(team.picks) · \(team.percentage)%").font(.system(size: 10, design: .monospaced)).foregroundColor(.secondary)
+                    }
+                }
+                HStack(spacing: 8) {
+                    Button("Copy text") { PickShareExporter.copyText(for: stats) }
+                    Button("Copy image") { PickShareExporter.copyImage(for: stats) }
+                    Button("Save PNG…") { PickShareExporter.savePNG(for: stats) }
+                }.controlSize(.small)
+            }
+        }
         heading("PICK A WINNER · \(todaysSlate.count) GAMES")
         if todaysSlate.isEmpty {
             Text("No games on the selected date.").font(.system(size: 11, design: .monospaced)).foregroundColor(.secondary)
@@ -237,6 +258,9 @@ struct PicksFantasyView: View {
             heading("TODAY'S FANTASY POINTS")
             Text(String(format: "%.1f", total)).font(.system(size: 28, weight: .black, design: .monospaced)).foregroundColor(.amber)
             Text(FantasyScoring.summary).font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary)
+            Picker("Scoring", selection: $presetID) {
+                ForEach(FantasyPreset.all) { Text($0.name).tag($0.id) }
+            }.pickerStyle(.menu).controlSize(.small).font(.system(size: 10, design: .monospaced))
         }
         heading("PINNED PLAYERS (\(store.pinned.count)/12)")
         if rows.isEmpty {
@@ -248,6 +272,14 @@ struct PicksFantasyView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(player.name).font(.system(size: 12, weight: .bold, design: .monospaced)).lineLimit(1)
                     Text("\(player.team) · \(player.position) · \(status(of: game))").font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary)
+                    if let average = seasonAverage(for: player) {
+                        HStack(spacing: 3) {
+                            Text(String(format: "%.1f pts/gm (G+A)", average))
+                            if let line, let direction = FantasyTrend.direction(today: line.points, average: average) {
+                                Image(systemName: FantasyTrend.symbol(direction)).foregroundColor(trendColor(direction))
+                            }
+                        }.font(.system(size: 9, design: .monospaced)).foregroundColor(.secondary)
+                    }
                 }
                 Spacer()
                 if let line {
@@ -283,6 +315,19 @@ struct PicksFantasyView: View {
                 }
                 try? await Task.sleep(for: .seconds(20))
             }
+        }
+    }
+
+    private func seasonAverage(for player: PinnedPlayer) -> Double? {
+        guard let season = fetcher.skaterLeaders.first(where: { $0.id == player.id }) else { return nil }
+        return FantasyTrend.seasonAverage(goals: season.goals, assists: season.assists, games: season.gamesPlayed, preset: FantasyPreset.current)
+    }
+
+    private func trendColor(_ direction: FantasyTrend.Direction) -> Color {
+        switch direction {
+        case .up: return .green
+        case .flat: return .secondary
+        case .down: return .red
         }
     }
 

@@ -27,7 +27,7 @@ final class TransactionWatcher {
 
     private func checkTransactions(teams: Set<String>) async {
         guard let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/transactions"),
-              let (data, _) = try? await URLSession.shared.data(from: url),
+              let (data, _) = try? await HockeyNowHTTP.data(from: url),
               let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let items = root["transactions"] as? [[String: Any]] else { return }
         var seen = Set(UserDefaults.standard.stringArray(forKey: seenKey) ?? [])
@@ -52,7 +52,7 @@ final class TransactionWatcher {
 
     private func checkInjuries(teams: Set<String>) async {
         guard let url = URL(string: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"),
-              let (data, _) = try? await URLSession.shared.data(from: url),
+              let (data, _) = try? await HockeyNowHTTP.data(from: url),
               let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let clubs = root["injuries"] as? [[String: Any]] else { return }
         var snapshot: [String: String] = [:]

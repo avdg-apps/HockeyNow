@@ -16,6 +16,8 @@ struct ShotMapView: View {
                     .aspectRatio(200.0 / 85.0, contentMode: .fit)
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color.primary.opacity(0.15), lineWidth: 1))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Shot map showing \(data.shots.count) plotted shots, \(awayAbbr) against \(homeAbbr)")
                 legend
             } else if failed {
                 Text("No shot locations are published for this game yet.").font(.system(size: 11, design: .monospaced)).foregroundColor(.secondary)

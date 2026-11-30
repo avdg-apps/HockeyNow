@@ -132,6 +132,7 @@ struct ContentView: View {
                                 }.padding(.top, 120)
                             } else {
                                 VStack(spacing: 12) {
+                                    GameOfTheNightCard(fetcher: fetcher, games: scopedGames) { toggleGame($0) }
                                     ForEach(scopedGames) { game in
                                         ESPNGameCard(game: game, currentLanguage: currentLanguage, fetcher: fetcher, isOpen: activeGameID == game.id, toggleClick: { toggleGame(game) })
                                         .overlay(alignment: .topTrailing) {
@@ -191,7 +192,38 @@ struct ContentView: View {
         .background(VisualEffectView(material: .hudWindow, blendingMode: .behindWindow))
         .preferredColorScheme(currentTheme.colorScheme)
         .tint(Color(hex: customAccentHex))
+        .onReceive(NotificationCenter.default.publisher(for: .hockeyNowOpenFromWidget)) { openFromWidget($0) }
     }
+
+    /// Opens the game (or tab) a widget card pointed at.
+    private func openFromWidget(_ note: Notification) {
+        let info = note.userInfo ?? [:]
+        revealSettings = false
+        showSidebar = false
+        if (info["host"] as? String) == "team" { activeTab = .myTeam; return }
+        activeTab = .games
+        teamSearchText = ""
+        let away = info["away"] as? String ?? ""
+        let home = info["home"] as? String ?? ""
+        guard !away.isEmpty, !home.isEmpty else { return }
+        func code(_ text: String?) -> String { let upper = text ?? ""; return upper == "UTAH" ? "UTA" : upper }
+        let candidates = (fetcher.rawFetchedGames + fetcher.seasonGames).filter { game in
+            code(game.awayTeam?.team.threeLetterAbbreviation) == away && code(game.homeTeam?.team.threeLetterAbbreviation) == home
+        }
+        let closest = candidates.min { first, second in
+            abs((first.systemCalendarDate ?? .distantFuture).timeIntervalSinceNow) < abs((second.systemCalendarDate ?? .distantFuture).timeIntervalSinceNow)
+        }
+        guard let game = closest else { return }
+        if let start = game.systemCalendarDate, !Calendar.current.isDate(start, inSameDayAs: fetcher.selectedDate) {
+            fetcher.selectedDate = start
+        }
+        guard activeGameID != game.id else { return }
+        Task {
+            try? await Task.sleep(nanoseconds: 700_000_000)
+            toggleGame(game)
+        }
+    }
+
     private func toggleGame(_ game: ESPNEvent) {
         let spring = Animation.spring(response: 0.35, dampingFraction: 0.82, blendDuration: 0)
         if activeGameID == game.id { withAnimation(spring) { activeGameID = nil }; return }

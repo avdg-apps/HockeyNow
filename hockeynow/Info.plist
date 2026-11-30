@@ -8,5 +8,16 @@
 	<string>VwaddTmuoDKkoiu2JulXeq6CvVfI3+QrghEPmAcOaYw=</string>
 	<key>SUEnableInstallerLauncherService</key>
 	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>HockeyNow</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>hockeynow</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

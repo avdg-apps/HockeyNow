@@ -37,6 +37,7 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
     }
 
     static func post(title: String, body: String, identifier: String, url: URL?) {
+        guard !QuietHours.isActive() else { return }
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
