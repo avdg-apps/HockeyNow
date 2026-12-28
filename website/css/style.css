@@ -443,3 +443,11 @@ kbd { font-family: var(--font); font-size: 12px; background: rgba(255, 255, 255,
 .win .win-sub { overflow-wrap: anywhere; }
 .fvis > div[style*="flex-wrap"] > *, .fvis > div[style*="grid"] > * { min-width: 0; max-width: 100%; }
 .notch-photo { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line-2); }
+
+/* frames take the exact shape of the photo or video */
+.media-slot { align-items:center; }
+.media-slot video, .media-slot img { display:block; width:auto; height:auto; max-width:100%; max-height:600px; border-radius:16px; border:1px solid var(--line-2); box-shadow:0 30px 60px -24px rgba(0,0,0,.8); }
+/* text-only sections */
+.frow.solo, .frow.flip.solo { grid-template-columns:minmax(0,720px); justify-content:center; padding:64px 0; }
+.frow.solo .ftext { order:0; }
+.tile { padding-bottom:32px; min-height:0; }

@@ -71,13 +71,19 @@ if (links.length && io) {
 }
 
 
-document.querySelectorAll(".media-slot[data-video]").forEach((slot) => {
+document.querySelectorAll(".media-slot[data-name]").forEach((slot) => {
+  const base = "media/" + slot.dataset.name;
+  const photo = (types) => {
+    if (!types.length) return;
+    const img = new Image();
+    img.alt = "HockeyNow " + slot.dataset.name;
+    img.onload = () => slot.replaceChildren(img);
+    img.onerror = () => photo(types.slice(1));
+    img.src = base + types[0];
+  };
   const v = document.createElement("video");
-  v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = "metadata";
-  v.setAttribute("aria-label", slot.dataset.label || "HockeyNow demo");
-  v.addEventListener("loadeddata", () => {
-    slot.replaceChildren(v);
-    v.play().catch(() => { v.controls = true; });
-  }, { once: true });
-  v.src = slot.dataset.video;
+  v.muted = v.loop = v.playsInline = v.autoplay = true;
+  v.addEventListener("loadeddata", () => { slot.replaceChildren(v); v.play().catch(() => { v.controls = true; }); }, { once: true });
+  v.addEventListener("error", () => photo([".png", ".jpg"]), { once: true });
+  v.src = base + ".mp4";
 });
