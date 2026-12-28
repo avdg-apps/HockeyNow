@@ -2,7 +2,7 @@ import Foundation
 import Combine
 
 enum AlertKind: String, CaseIterable, Identifiable {
-    case goals, periods, finals, gameDay, trades, injuries, popouts
+    case goals, periods, finals, gameDay, trades, waivers, callUps, injuries, popouts
     var id: String { rawValue }
     var label: String {
         switch self {
@@ -11,6 +11,8 @@ enum AlertKind: String, CaseIterable, Identifiable {
         case .finals: return "Finals"
         case .gameDay: return "Game day"
         case .trades: return "Trades"
+        case .waivers: return "Waivers"
+        case .callUps: return "Call-ups"
         case .injuries: return "Injuries"
         case .popouts: return "Notch"
         }
@@ -24,6 +26,8 @@ struct TeamAlertProfile: Codable, Equatable {
     var finals = true
     var gameDay = true
     var trades = true
+    var waivers = true
+    var callUps = true
     var injuries = true
     var popouts = true
 
@@ -36,6 +40,8 @@ struct TeamAlertProfile: Codable, Equatable {
         finals = try c.decodeIfPresent(Bool.self, forKey: .finals) ?? true
         gameDay = try c.decodeIfPresent(Bool.self, forKey: .gameDay) ?? true
         trades = try c.decodeIfPresent(Bool.self, forKey: .trades) ?? true
+        waivers = try c.decodeIfPresent(Bool.self, forKey: .waivers) ?? trades
+        callUps = try c.decodeIfPresent(Bool.self, forKey: .callUps) ?? trades
         injuries = try c.decodeIfPresent(Bool.self, forKey: .injuries) ?? true
         popouts = try c.decodeIfPresent(Bool.self, forKey: .popouts) ?? true
     }
@@ -48,6 +54,8 @@ struct TeamAlertProfile: Codable, Equatable {
         case .finals: return finals
         case .gameDay: return gameDay
         case .trades: return trades
+        case .waivers: return waivers
+        case .callUps: return callUps
         case .injuries: return injuries
         case .popouts: return popouts
         }
@@ -60,6 +68,8 @@ struct TeamAlertProfile: Codable, Equatable {
         case .finals: finals = value
         case .gameDay: gameDay = value
         case .trades: trades = value
+        case .waivers: waivers = value
+        case .callUps: callUps = value
         case .injuries: injuries = value
         case .popouts: popouts = value
         }

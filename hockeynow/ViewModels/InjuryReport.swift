@@ -18,6 +18,7 @@ final class InjuryReport: ObservableObject {
     @Published private(set) var entriesByTeamName: [String: [InjuryEntry]] = [:]
     @Published private(set) var hasLoaded = false
     private var lastLoad: Date?
+    static let shared = InjuryReport()
 
     func load() async {
         if let lastLoad, Date().timeIntervalSince(lastLoad) < 30 * 60 { return }

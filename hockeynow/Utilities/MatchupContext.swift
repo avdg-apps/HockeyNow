@@ -13,12 +13,12 @@ enum MatchupContext {
         game.awayTeam?.team.threeLetterAbbreviation == team || game.homeTeam?.team.threeLetterAbbreviation == team
     }
 
-    /// Full days off since `team`'s previous finished game before `date` (0 = played the day before, i.e. a back-to-back).
+    /// Full days off since `team`'s previous scheduled or played game before `date` (0 = played the day before, i.e. a back-to-back).
     /// nil when no earlier game is known.
     static func restDays(for team: String, before date: Date, in games: [ESPNEvent], calendar: Calendar = scheduleCalendar) -> Int? {
         let previous = games
             .compactMap { game -> Date? in
-                guard game.abstractState == "Final", involves(team, game), let when = game.systemCalendarDate, when < date else { return nil }
+                guard involves(team, game), let when = game.systemCalendarDate, when < date else { return nil }
                 return when
             }
             .max()

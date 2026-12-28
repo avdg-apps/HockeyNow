@@ -8,9 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		E23CEBDC302DA94200F0AD91 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = E23CEBDB302DA94200F0AD91 /* Sparkle */; };
-		E281DDAD30B7CB7A00C46862 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E281DD6130B7CA6D00C46862 /* WidgetKit.framework */; };
-		E281DDAE30B7CB7A00C46862 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E281DD6330B7CA6D00C46862 /* SwiftUI.framework */; };
-		E281DDBD30B7CB7B00C46862 /* WidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E281DDAC30B7CB7A00C46862 /* WidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -21,46 +18,12 @@
 			remoteGlobalIDString = E2613E582FC949D800F9D1FA;
 			remoteInfo = hockeynow;
 		};
-		E281DDBB30B7CB7B00C46862 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = E2613E512FC949D800F9D1FA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = E281DDAB30B7CB7A00C46862;
-			remoteInfo = WidgetExtension;
-		};
 /* End PBXContainerItemProxy section */
-
-/* Begin PBXCopyFilesBuildPhase section */
-		E278963730347D4D00898712 /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				E281DDBD30B7CB7B00C46862 /* WidgetExtension.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		E2613E712FC9596400F9D1FA /* hockeynow.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = hockeynow.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		E281DD6130B7CA6D00C46862 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
-		E281DD6330B7CA6D00C46862 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		E281DD8930B7CAB700C46862 /* Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		E281DDAC30B7CB7A00C46862 /* WidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		E22D5D7430BA7E070019C770 /* Exceptions for "Widget" folder in "hockeynow" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				HockeyNowWidgetIntents.swift,
-			);
-			target = E2613E582FC949D800F9D1FA /* hockeynow */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		E2613E5B2FC949D800F9D1FA /* hockeynow */ = {
@@ -71,14 +34,6 @@
 		E281DD8A30B7CAB700C46862 /* Tests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Tests;
-			sourceTree = "<group>";
-		};
-		E281DDAF30B7CB7A00C46862 /* Widget */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				E22D5D7430BA7E070019C770 /* Exceptions for "Widget" folder in "hockeynow" target */,
-			);
-			path = Widget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -99,15 +54,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E281DDA930B7CB7A00C46862 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				E281DDAE30B7CB7A00C46862 /* SwiftUI.framework in Frameworks */,
-				E281DDAD30B7CB7A00C46862 /* WidgetKit.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -117,18 +63,14 @@
 				E2613E5B2FC949D800F9D1FA /* hockeynow */,
 				E2613E712FC9596400F9D1FA /* hockeynow.app */,
 				E281DD8A30B7CAB700C46862 /* Tests */,
-				E281DDAF30B7CB7A00C46862 /* Widget */,
 				E281DD6030B7CA6D00C46862 /* Frameworks */,
 				E281DD8930B7CAB700C46862 /* Tests.xctest */,
-				E281DDAC30B7CB7A00C46862 /* WidgetExtension.appex */,
 			);
 			sourceTree = "<group>";
 		};
 		E281DD6030B7CA6D00C46862 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				E281DD6130B7CA6D00C46862 /* WidgetKit.framework */,
-				E281DD6330B7CA6D00C46862 /* SwiftUI.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -143,12 +85,10 @@
 				E2613E552FC949D800F9D1FA /* Sources */,
 				E2613E562FC949D800F9D1FA /* Frameworks */,
 				E2613E572FC949D800F9D1FA /* Resources */,
-				E278963730347D4D00898712 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				E281DDBC30B7CB7B00C46862 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				E2613E5B2FC949D800F9D1FA /* hockeynow */,
@@ -184,28 +124,6 @@
 			productReference = E281DD8930B7CAB700C46862 /* Tests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		E281DDAB30B7CB7A00C46862 /* WidgetExtension */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = E281DDBE30B7CB7B00C46862 /* Build configuration list for PBXNativeTarget "WidgetExtension" */;
-			buildPhases = (
-				E281DDA830B7CB7A00C46862 /* Sources */,
-				E281DDA930B7CB7A00C46862 /* Frameworks */,
-				E281DDAA30B7CB7A00C46862 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				E281DDAF30B7CB7A00C46862 /* Widget */,
-			);
-			name = WidgetExtension;
-			packageProductDependencies = (
-			);
-			productName = WidgetExtension;
-			productReference = E281DDAC30B7CB7A00C46862 /* WidgetExtension.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -222,10 +140,6 @@
 					E281DD8830B7CAB700C46862 = {
 						CreatedOnToolsVersion = 27.1;
 						TestTargetID = E2613E582FC949D800F9D1FA;
-					};
-					E281DDAB30B7CB7A00C46862 = {
-						CreatedOnToolsVersion = 27.1;
-						LastSwiftMigration = 2710;
 					};
 				};
 			};
@@ -248,7 +162,6 @@
 			targets = (
 				E2613E582FC949D800F9D1FA /* hockeynow */,
 				E281DD8830B7CAB700C46862 /* Tests */,
-				E281DDAB30B7CB7A00C46862 /* WidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -262,13 +175,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		E281DD8730B7CAB700C46862 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		E281DDAA30B7CB7A00C46862 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -292,13 +198,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E281DDA830B7CB7A00C46862 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -306,11 +205,6 @@
 			isa = PBXTargetDependency;
 			target = E2613E582FC949D800F9D1FA /* hockeynow */;
 			targetProxy = E281DD8D30B7CAB700C46862 /* PBXContainerItemProxy */;
-		};
-		E281DDBC30B7CB7B00C46862 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = E281DDAB30B7CB7A00C46862 /* WidgetExtension */;
-			targetProxy = E281DDBB30B7CB7B00C46862 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -470,7 +364,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = "2.4.0-beta.1";
+				MARKETING_VERSION = 2.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = avdg.hockeynow;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -508,7 +402,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = "2.4.0-beta.1";
+				MARKETING_VERSION = 2.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = avdg.hockeynow;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -528,7 +422,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = avdg.hockeynow.Tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -548,7 +442,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = avdg.hockeynow.Tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -558,93 +452,6 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/hockeynow.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/hockeynow";
-			};
-			name = Release;
-		};
-		E281DDBF30B7CB7B00C46862 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
-				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 24;
-				DEVELOPMENT_TEAM = PSPRU3KW2B;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
-				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
-				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
-				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
-				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
-				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
-				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
-				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
-				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
-				ENABLE_RESOURCE_ACCESS_USB = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Widget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Widget;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@executable_path/../../../../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = "2.4.0-beta.1";
-				PRODUCT_BUNDLE_IDENTIFIER = avdg.hockeynow.Widget;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "Widget/WidgetExtension-Bridging-Header.h";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		E281DDC030B7CB7B00C46862 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
-				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 24;
-				DEVELOPMENT_TEAM = PSPRU3KW2B;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
-				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
-				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
-				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
-				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
-				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
-				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
-				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
-				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
-				ENABLE_RESOURCE_ACCESS_USB = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Widget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Widget;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@executable_path/../../../../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				MARKETING_VERSION = "2.4.0-beta.1";
-				PRODUCT_BUNDLE_IDENTIFIER = avdg.hockeynow.Widget;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "Widget/WidgetExtension-Bridging-Header.h";
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -674,15 +481,6 @@
 			buildConfigurations = (
 				E281DD9030B7CAB700C46862 /* Debug */,
 				E281DD9130B7CAB700C46862 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		E281DDBE30B7CB7B00C46862 /* Build configuration list for PBXNativeTarget "WidgetExtension" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				E281DDBF30B7CB7B00C46862 /* Debug */,
-				E281DDC030B7CB7B00C46862 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

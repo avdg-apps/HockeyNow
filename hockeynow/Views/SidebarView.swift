@@ -15,33 +15,37 @@ struct SidebarView: View {
         VStack(alignment: .leading, spacing: 12) {
             sidebarHeader
 
-            navigationGroup(
-                title: "SCORES",
-                items: [
-                    ("calendar", "Games", .games),
-                    ("trophy.fill", "Playoffs", .playoffs)
-                ]
-            )
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 12) {
+                    navigationGroup(
+                        title: "SCORES",
+                        items: [
+                            ("calendar", "Games", .games),
+                            ("trophy.fill", "Playoffs", .playoffs)
+                        ]
+                    )
 
-            navigationGroup(
-                title: "MY HOCKEY",
-                items: [("heart.fill", "My Team", .myTeam), ("checkmark.seal.fill", "Picks & Fantasy", .picks)]
-            )
+                    navigationGroup(
+                        title: "MY HOCKEY",
+                        items: [("heart.fill", "My Team", .myTeam), ("checkmark.seal.fill", "Picks & Fantasy", .picks)]
+                    )
 
-            navigationGroup(
-                title: "STATISTICS",
-                items: [
-                    ("list.number", "Standings", .standings),
-                    ("figure.hockey", "Players", .players),
-                    ("star.circle.fill", "Leaders", .leaders)
-                ]
-            )
+                    navigationGroup(
+                        title: "STATISTICS",
+                        items: [
+                            ("list.number", "Standings", .standings),
+                            ("figure.hockey", "Players", .players),
+                            ("star.circle.fill", "Leaders", .leaders),
+                            ("arrow.left.arrow.right", "Transactions", .transactions)
+                        ]
+                    )
 
-            settingsGroup
+                    settingsGroup
+                }
+            }
+            .scrollIndicators(.never)
 
-            Spacer()
-
-            Text("Version 2.3.1")
+            Text("Version \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
                 .font(.system(size: 10, design: .monospaced))
                 .foregroundColor(.secondary)
         }

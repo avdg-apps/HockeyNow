@@ -241,6 +241,7 @@ struct InteractiveNotchRootView: View {
                                         nextGames: [(awayAbbr, fetcher.nextGames[awayAbbr]), (homeAbbr, fetcher.nextGames[homeAbbr])],
                                         zone: fetcher.targetZone)
                             .padding(.top, 2)
+                            .padding(.horizontal, 4)
                     }
                     Spacer(minLength: 0)
                 }
@@ -319,7 +320,7 @@ struct PostGameSummary: View {
     }
 
     private func heading(_ text: String) -> some View {
-        Text(text).font(.system(size: prominent ? 11 : 7, weight: .bold, design: .monospaced)).tracking(0.7).foregroundColor(.secondary)
+        Text(text).font(.system(size: prominent ? 11 : 7, weight: .bold, design: .monospaced)).tracking(0.7).foregroundColor(.secondary).fixedSize().padding(.leading, 1)
     }
 
     var body: some View {

@@ -115,6 +115,7 @@ struct ESPNGameCard: View {
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(away.team.threeLetterAbbreviation).font(.system(size: 20, weight: .black, design: .monospaced)).lineLimit(1).fixedSize(horizontal: true, vertical: false)
                                     Text(away.team.safeDisplayName).font(.system(size: 10, weight: .medium, design: .monospaced)).foregroundColor(.secondary).lineLimit(1).minimumScaleFactor(0.75).truncationMode(.tail)
+                                    if liveGameData.abstractState != "Final" { InjuryPill(teamName: away.team.safeDisplayName) }
                                 }.frame(maxWidth: 92, alignment: .leading)
                                 if liveGameData.abstractState == "Live" && liveGameData.powerPlayTeamID == away.id {
                                     Text("PP").font(.system(size: 9, weight: .black, design: .monospaced)).padding(.horizontal, 4).padding(.vertical, 2).background(Color.amber).foregroundColor(.black).cornerRadius(3)
@@ -160,6 +161,7 @@ struct ESPNGameCard: View {
                                 VStack(alignment: .trailing, spacing: 1) {
                                     Text(home.team.threeLetterAbbreviation).font(.system(size: 20, weight: .black, design: .monospaced)).multilineTextAlignment(.trailing).lineLimit(1).fixedSize(horizontal: true, vertical: false)
                                     Text(home.team.safeDisplayName).font(.system(size: 10, weight: .medium, design: .monospaced)).foregroundColor(.secondary).multilineTextAlignment(.trailing).lineLimit(1).minimumScaleFactor(0.75).truncationMode(.tail)
+                                    if liveGameData.abstractState != "Final" { InjuryPill(teamName: home.team.safeDisplayName) }
                                 }
                                 .frame(maxWidth: 92, alignment: .trailing)
                                 .padding(.trailing, 8)

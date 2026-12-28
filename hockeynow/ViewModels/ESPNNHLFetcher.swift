@@ -635,7 +635,7 @@ class ESPNNHLFetcher: ObservableObject {
         seasonCalendar.timeZone = TimeZone(identifier: "UTC") ?? .current
         let effectiveEnd: Date
         if isCurrentSeason {
-            effectiveEnd = Date().addingTimeInterval(60 * 24 * 3600)
+            effectiveEnd = seasonCalendar.date(from: DateComponents(year: (Int(key) ?? 0) + 1, month: 8, day: 1)) ?? endDate
         } else {
             effectiveEnd = seasonCalendar.date(from: DateComponents(year: (Int(key) ?? 0) + 1, month: 8, day: 1)) ?? endDate
         }

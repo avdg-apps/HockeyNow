@@ -48,6 +48,9 @@ struct ContentView: View {
             } else if activeTab == .leaders {
                  LeadersView(fetcher: fetcher)
                     .frame(height: 480)
+            } else if activeTab == .transactions {
+                TransactionsView()
+                    .frame(height: 480)
             } else if activeTab == .playoffs {
                  PlayoffBracketView(fetcher: fetcher)
                     .frame(height: 480)
@@ -164,7 +167,7 @@ struct ContentView: View {
                             .foregroundColor(.secondary.opacity(0.7))
                     }
                 }
-                Text("Version 2.3.0").font(.system(size: 10, design: .monospaced)).foregroundColor(.secondary.opacity(0.7))
+                Text("Version 2.4.0").font(.system(size: 10, design: .monospaced)).foregroundColor(.secondary.opacity(0.7))
             }.padding(12).background(Color.primary.opacity(0.01))
         }
         .overlay(alignment: .leading) {

@@ -20,7 +20,7 @@ struct ShotMapView: View {
                     .accessibilityLabel("Shot map showing \(data.shots.count) plotted shots, \(awayAbbr) against \(homeAbbr)")
                 legend
             } else if failed {
-                Text("No shot locations are published for this game yet.").font(.system(size: 11, design: .monospaced)).foregroundColor(.secondary)
+                Text("No shot locations are avaliable for this game yet.").font(.system(size: 11, design: .monospaced)).foregroundColor(.secondary)
                     .frame(maxWidth: .infinity).padding(.vertical, 20)
             } else {
                 HStack { Spacer(); ProgressView().controlSize(.small); Spacer() }.padding(.vertical, 20)

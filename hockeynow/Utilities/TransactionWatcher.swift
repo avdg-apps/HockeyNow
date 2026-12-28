@@ -18,7 +18,7 @@ final class TransactionWatcher {
         guard UserDefaults.standard.bool(forKey: "notifications_enabled_toggle") else { return }
         if let lastRun, Date().timeIntervalSince(lastRun) < 20 * 60 { return }
         lastRun = Date()
-        let tradeTeams = AlertProfiles.teamsWanting(.trades)
+        let tradeTeams = [AlertKind.trades, .waivers, .callUps].reduce(into: Set<String>()) { $0.formUnion(AlertProfiles.teamsWanting($1)) }
         let injuryTeams = AlertProfiles.teamsWanting(.injuries)
         guard !tradeTeams.isEmpty || !injuryTeams.isEmpty else { return }
         if !tradeTeams.isEmpty { await checkTransactions(teams: tradeTeams) }
@@ -30,6 +30,7 @@ final class TransactionWatcher {
               let (data, _) = try? await HockeyNowHTTP.data(from: url),
               let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let items = root["transactions"] as? [[String: Any]] else { return }
+        TransactionStore.shared.record(items)
         var seen = Set(UserDefaults.standard.stringArray(forKey: seenKey) ?? [])
         let firstRun = UserDefaults.standard.object(forKey: seenKey) == nil
         var fresh: [(id: String, team: String, text: String)] = []
@@ -42,7 +43,9 @@ final class TransactionWatcher {
             let id = "\(abbr)|\((item["date"] as? String) ?? "")|\(text)"
             if seen.contains(id) { continue }
             seen.insert(id)
-            if !firstRun, teams.contains(abbr) { fresh.append((id, abbr, text)) }
+            let category = RosterMove(id: id, team: abbr, date: "", text: text).category
+            let kind: AlertKind = category == "Waivers" ? .waivers : (["Recalled", "Assigned"].contains(category) ? .callUps : .trades)
+            if !firstRun, teams.contains(abbr), AlertProfiles.profile(for: abbr).allows(kind) { fresh.append((id, abbr, text)) }
         }
         UserDefaults.standard.set(Array(seen.suffix(600)), forKey: seenKey)
         for entry in fresh.prefix(4) {

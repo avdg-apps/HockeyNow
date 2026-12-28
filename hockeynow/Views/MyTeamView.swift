@@ -145,6 +145,7 @@ struct MyTeamView: View {
                     nextGameCountdown
                     recordSummary
                     playoffRaceCard
+                    TeamMovesSection(team: favouriteTeamAbbreviation)
                     teamPlayersSection
                     injurySection
                     gameSection(title: "RECENT RESULTS", games: recentGames)

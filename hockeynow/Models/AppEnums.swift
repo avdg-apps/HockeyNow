@@ -38,7 +38,7 @@ enum RefreshInterval: Int, CaseIterable, Identifiable {
 }
 
 enum ActiveTabSelection: String, CaseIterable, Identifiable {
-    case games, myTeam, picks, standings, players, leaders, playoffs
+    case games, myTeam, picks, standings, players, leaders, playoffs, transactions
     var id: String { self.rawValue }
 }
 
