@@ -442,3 +442,4 @@ kbd { font-family: var(--font); font-size: 12px; background: rgba(255, 255, 255,
 .win { width: min(var(--w), 100%); }
 .win .win-sub { overflow-wrap: anywhere; }
 .fvis > div[style*="flex-wrap"] > *, .fvis > div[style*="grid"] > * { min-width: 0; max-width: 100%; }
+.notch-photo { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line-2); }

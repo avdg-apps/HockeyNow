@@ -1,6 +1,6 @@
 
 const HN = {
-  VERSION: "2.3.2",
+  VERSION: "2.4.0",
   DMG_URL: "downloads/HockeyNow.dmg",
   EMAIL: "avdgapps@gmail.com",
 };
