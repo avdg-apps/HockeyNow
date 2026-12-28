@@ -78,4 +78,8 @@ HockeyNow is an unofficial fan project. It is not affiliated with or endorsed by
 ## Contact
  
 Questions or bugs: avdgapps@gmail.com
+
+## Notes
+
+This is a project of mine that I developed into a full app. Because of this, I don't have code checkers, interface designers and coders. It's just me. Please expect one or two bugs, but I've done my best to try and make it flawless. Contact me if you want to contribute an idea, suggestion or just a question!
  
