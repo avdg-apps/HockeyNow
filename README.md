@@ -1,43 +1,81 @@
- <p align="center">
-  <img src="hockeynow-iOS-Default-60@3x.png" alt="HockeyNow Logo" width="80">
+<p align="center">
+  <img src="hockeynow-iOS-Default-60@3x.png" alt="HockeyNow logo" width="80">
 </p>
-
+ 
 <h1 align="center">HockeyNow</h1>
-
+ 
+<p align="center"><strong>Live NHL scores, stats and alerts in your Mac menu bar, MacBook notch and floating overlay.</strong></p>
+ 
 <p align="center">
-  <strong>A lightweight, zero-interaction macOS background utility that displays live hockey scores directly in your menu bar and anchors live tracking to your hardware screen notch.</strong>
+  <a href="https://avdg-apps.github.io/HockeyNow/">Website</a> ·
+  <a href="https://github.com/avdg-apps/HockeyNow/releases">Download</a>
 </p>
-
-<p align="center">
-  <a href="https://avdg-apps.github.io/HockeyNow/"><strong>Visit Official Website »</strong></a>
-</p>
-
-[Project Demo](app-demo.mp4)
-
-
-
-***
-
-> [!NOTE]
-> **Internet Connection Required:** This utility requires an active internet connection to fetch real-time game data and live scores.
-
-
+ 
+ 
+## Features
+ 
+- **Menu bar, notch and overlay:** keep a live score in view while you work.
+- **Alerts:** goals, periods, finals, game day, trades and injuries, set per team.
+- **My Team:** next game, playoff race, team leaders, injuries and results.
+- **Game details:** lineups, shot map, team form and likely starters.
+- **League:** standings, player stats, leaders and the playoff bracket.
+- **Picks & Fantasy:** pick winners and pin players.
+- **Siri & Shortcuts:** ask about your next game.
+ 
+## Requirements
+ 
+- macOS 15.6 or later
+- An internet connection
+- A MacBook with a notch for the notch display (if needed)
+ 
 ## Installation
-1. Open the .dmg and drag to 'Applications'
-2. If a privacy error occurs, follow these steps:
-3. Go to Settings > Privacy and scroll down
-4. Click 'Allow anyway'
-5. Open the app
-
-##  Disclaimer & Affiliation Notice
-
+ 
+1. Download the latest `.dmg` from [Releases](https://github.com/avdg-apps/HockeyNow/releases).
+2. Open it and drag **HockeyNow** into **Applications**.
+3. Open the app.
+ 
+### If macOS blocks the app
+ 
 > [!IMPORTANT]
-> **Unofficial Fan Project:** This is an unofficial, fan-developed open-source application built strictly for personal and educational use. 
-
-This utility is completely independent and is **not** affiliated with, endorsed by, authorized by, or in any way officially associated with any professional sports leagues, media networks, or official data providers. All product names, logos, and brands are the property of their respective owners.
-
-###  Privacy Policy
-We value your privacy. This application **does not collect, track, or transmit any user data**. The app runs entirely locally on your computer.
-
-## Issues?
-Contact me at avdgapps@gmail.com
+> I don't have a paid Apple Developer account, so macOS may show a privacy warning the first time.
+ 
+1. Try to open the app, then dismiss the warning.
+2. Go to **System Settings > Privacy & Security**.
+3. Scroll down and click **Open Anyway**.
+ 
+Or run this in Terminal:
+ 
+```bash
+xattr -dr com.apple.quarantine "/Applications/hockeynow.app"
+```
+ 
+## Getting started
+ 
+1. Choose your favorite team in Settings.
+2. Open **My Team** to follow your club.
+3. Pin a game to the menu bar, notch or overlay.
+ 
+## Building from source
+ 
+You will need X-Code 26.
+ 
+```bash
+git clone https://github.com/avdg-apps/HockeyNow.git
+cd HockeyNow
+open hockeynow.xcodeproj
+```
+ 
+Select the **hockeynow** scheme and press `Cmd + R`.
+ 
+## Privacy
+ 
+HockeyNow does not collect or track user data. It connects to third-party services to download scores, stats and news.
+ 
+## Disclaimer
+ 
+HockeyNow is an unofficial fan project. It is not affiliated with or endorsed by the NHL, any team, media network or data provider. All names, logos and trademarks belong to their owners.
+ 
+## Contact
+ 
+Questions or bugs: avdgapps@gmail.com
+ 
