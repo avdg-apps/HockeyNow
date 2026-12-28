@@ -8,7 +8,27 @@
     <link>https://github.com/avdg-apps/HockeyNow</link>
     <description>Most recent changes with links to updates.</description>
     <language>en</language>
-
+    <item>
+      <title>Version 2.4.0</title>
+     <pubDate>Mon, 28 Dec 2026 12:00:00 +0800</pubDate>
+     <sparkle:version>24</sparkle:version>
+     <sparkle:shortVersionString>2.4.0</sparkle:shortVersionString>
+     <sparkle:minimumSystemVersion>15.6</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <h2>What's new in HockeyNow 2.4.0</h2>
+        <ul>
+          <li>Transactions tab, plus trade rumors and news</li>
+          <li>Recent moves on My Team and injury counts on game cards</li>
+          <li>Separate alerts for waivers and call-ups</li>
+          <li>Fixed rest days for future games and sidebar scrolling</li>
+        </ul>
+      ]]></description>
+     <enclosure
+       url="https://raw.githubusercontent.com/avdg-apps/HockeyNow/refs/heads/main/website/downloads/HockeyNow.dmg"
+       sparkle:edSignature="mg4POFoOg90lRAKvG5Iez8oKG0/NzVpXroAQkYW11Z8GLKRNGJjDTrMqgzfPl9lbPI98DJlNdHrq9P/w+5RmDg=="
+       length="4095488"
+       type="application/octet-stream" />
+    </item>
     <item>
       <title>Version 2.3.2</title>
       <pubDate>Tue, 03 Nov 2026 12:00:00 +0800</pubDate>
